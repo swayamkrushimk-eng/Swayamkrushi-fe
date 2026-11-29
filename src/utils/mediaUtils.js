@@ -141,6 +141,36 @@ export function sanitizeImageUrl(url, fallback = null) {
   return trimmed
 }
 
+/**
+ * Smaller Cloudinary delivery URL for on-page display.
+ * Original article files stay unchanged. Non-Cloudinary URLs pass through.
+ */
+export function toDisplayImageUrl(url, maxWidth = 1400) {
+  if (!url || typeof url !== 'string') return url || ''
+  const trimmed = url.trim()
+  if (!trimmed.includes('res.cloudinary.com')) return trimmed
+  if (!trimmed.includes('/image/upload/') && !trimmed.includes('/video/upload/')) return trimmed
+  if (/\.(mp4|webm|mov|m4v)(\?|$)/i.test(trimmed)) return trimmed
+  if (/\/upload\/(?:[^/]+\/)*f_auto[,/]/.test(trimmed) || /\/upload\/(?:[^/]+\/)*[^/]*\bw_\d+/.test(trimmed)) {
+    return trimmed
+  }
+  try {
+    const urlObj = new URL(trimmed)
+    const marker = trimmed.includes('/image/upload/') ? '/image/upload/' : '/video/upload/'
+    const index = urlObj.pathname.indexOf(marker)
+    if (index < 0) return trimmed
+    const prefix = urlObj.pathname.slice(0, index + marker.length)
+    const rest = urlObj.pathname.slice(index + marker.length)
+    const versionMatch = rest.match(/(v\d+\/.+)$/)
+    const clean = versionMatch ? versionMatch[1] : rest.replace(/^([a-z0-9_,:]+\/)+/i, '')
+    urlObj.pathname = `${prefix}f_auto,q_auto,c_limit,w_${maxWidth}/${clean}`
+    urlObj.protocol = 'https:'
+    return urlObj.toString()
+  } catch {
+    return trimmed
+  }
+}
+
 export function resolveArticleMedia(article, fallbackImage = null) {
   if (!article) {
     return {

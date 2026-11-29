@@ -7,6 +7,7 @@ import circleRightImg from '../assets/images/circle-right.png'
 import joinUsBadge from '../assets/images/join-us-badge.png'
 import watchThisSpaceImg from '../assets/images/watch-this-space.png'
 import { fetchSettings } from '../services/api'
+import { toDisplayImageUrl } from '../utils/mediaUtils'
 
 export default function Masthead() {
   const [heroImages, setHeroImages] = useState({
@@ -55,7 +56,7 @@ export default function Masthead() {
         <div className="circles">
           <div className="disc excluded">
             <img
-              src={heroImages.left}
+              src={toDisplayImageUrl(heroImages.left, 800)}
               alt="Children excluded from school and community life"
               style={{ objectPosition: heroImages.leftPos }}
               onError={(e) => { e.target.src = circleLeftImg }}
@@ -64,7 +65,7 @@ export default function Masthead() {
 
           <div className="facilitator">
             <img
-              src={heroImages.center}
+              src={toDisplayImageUrl(heroImages.center, 800)}
               alt="Manjulaa Kalyaan, founder of Swayamkrushi"
               style={{ objectPosition: heroImages.centerPos }}
               onError={(e) => { e.target.src = facilitatorImg }}
@@ -73,7 +74,7 @@ export default function Masthead() {
 
           <div className="disc included">
             <img
-              src={heroImages.right}
+              src={toDisplayImageUrl(heroImages.right, 800)}
               alt="Children learning and thriving together"
               style={{ objectPosition: heroImages.rightPos }}
               onError={(e) => { e.target.src = circleRightImg }}
@@ -83,7 +84,7 @@ export default function Masthead() {
 
         <Link to="/donation" className="hero-side-badge no-preview" title="Join Us - Support Swayamkrushi" aria-label="Join Us - Support Swayamkrushi" data-no-preview="true">
           <img
-            src={heroImages.badge}
+            src={toDisplayImageUrl(heroImages.badge, 600)}
             alt="Join us at Swayamkrushi"
             className="no-preview"
             data-no-preview="true"

@@ -15,15 +15,33 @@ import VideoPlayer from './VideoPlayer'
 import CaptionText from './CaptionText'
 import ArticleAudioPlayer from './ArticleAudioPlayer'
 import ArticleShareButton from './ArticleShareButton'
-import { resolveArticleMedia } from '../utils/mediaUtils'
+import { resolveArticleMedia, toDisplayImageUrl } from '../utils/mediaUtils'
 import buildingBlocksSvg from '../assets/images/mocks/building-blocks.svg'
 
 /** Home teaser lede for 35 years only — do not read paragraphs[0] (API may return a section heading). */
 const GLORIOUS_YEARS_HOME_LEDE =
   "Swayamkrushi celebrated its Coral Jubilee (35th anniversary) at a grand function on Monday, November 16, on its Jawahar Nagar campus. The function was well attended and several VVIPs graced the occasion, reflecting not only the organization's popularity but also the magnetic charisma of its founder-director Manjulaa Kalyaan."
 
+/** Full main column from the last visit, so a refresh does not paint 35 years alone at the top. */
+function readCachedMainArticles() {
+  try {
+    const raw = localStorage.getItem('swayamkrushi_articles_section_main')
+    const data = raw ? JSON.parse(raw) : null
+    if (!Array.isArray(data) || data.length === 0) return null
+    const mapped = {}
+    for (const article of data) {
+      if (article?.id) mapped[article.id] = article
+    }
+    const ready = ['building-blocks', 'bed-hotspot', '35-glorious-years'].every((id) => mapped[id])
+    return ready ? mapped : null
+  } catch {
+    return null
+  }
+}
+
 export default function MainContent() {
-  const [mainArts, setMainArts] = useState({})
+  const [mainArts, setMainArts] = useState(() => readCachedMainArticles() || {})
+  const [mainSettled, setMainSettled] = useState(() => !!readCachedMainArticles())
 
   useEffect(() => {
     const loadMain = (data) => {
@@ -35,7 +53,10 @@ export default function MainContent() {
         setMainArts(mapped)
       }
     }
-    fetchArticles({ section: 'main', forceFresh: true }).then(loadMain)
+    fetchArticles({ section: 'main', forceFresh: true }).then((data) => {
+      loadMain(data)
+      setMainSettled(true)
+    })
 
     const onUpdate = (e) => {
       if (e.detail?.key === 'section_main' && Array.isArray(e.detail.data)) {
@@ -48,7 +69,10 @@ export default function MainContent() {
 
   const gloriousYears = isIdDeleted('article', '35-glorious-years')
     ? null
-    : (mainArts['35-glorious-years'] || (gloriousYearsArticle?.id ? gloriousYearsArticle : null))
+    : (
+        mainArts['35-glorious-years'] ||
+        (mainSettled && gloriousYearsArticle?.id ? gloriousYearsArticle : null)
+      )
   const homeOfCare = isIdDeleted('article', 'home-of-care') ? null : (mainArts['home-of-care'] || null)
   const groupHomes = isIdDeleted('article', 'group-homes') ? null : (mainArts['group-homes'] || null)
   const bedHotspot = isIdDeleted('article', 'bed-hotspot') ? null : (mainArts['bed-hotspot'] || null)
@@ -137,7 +161,7 @@ export default function MainContent() {
               <div className="article-video-player-container" style={{ margin: '0 0 12px 0' }}>
                 <VideoPlayer
                   src={buildingBlocksMedia.deliveryVideoUrl || buildingBlocksMedia.videoUrl}
-                  poster={buildingBlocksMedia.posterUrl || buildingBlocksSvg}
+                  poster={toDisplayImageUrl(buildingBlocksMedia.posterUrl, 1400) || buildingBlocksSvg}
                   title={buildingBlocks.title}
                   category={buildingBlocks.category || 'Campus History'}
                   aspectRatio="16/9"
@@ -146,7 +170,7 @@ export default function MainContent() {
               </div>
             ) : buildingBlocksMedia.posterUrl ? (
               <img
-                src={buildingBlocksMedia.posterUrl}
+                src={toDisplayImageUrl(buildingBlocksMedia.posterUrl, 1400)}
                 alt={buildingBlocks.imageAlt || buildingBlocks.title || ''}
                 onError={(e) => {
                   if (buildingBlocks.imageUrl) e.target.src = buildingBlocks.imageUrl
@@ -196,7 +220,7 @@ export default function MainContent() {
                     <div className="article-video-player-container" style={{ margin: '0 0 12px 0' }}>
                       <VideoPlayer
                         src={homeOfCareMedia.deliveryVideoUrl || homeOfCareMedia.videoUrl}
-                        poster={homeOfCareMedia.posterUrl || birthdayImg}
+                        poster={toDisplayImageUrl(homeOfCareMedia.posterUrl, 1400) || birthdayImg}
                         title={homeOfCare.title}
                         category={homeOfCare.category || 'Featured Story'}
                         aspectRatio="16/9"
@@ -205,7 +229,7 @@ export default function MainContent() {
                     </div>
                   ) : homeOfCareMedia.posterUrl ? (
                     <img
-                      src={homeOfCareMedia.posterUrl}
+                      src={toDisplayImageUrl(homeOfCareMedia.posterUrl, 1400)}
                       alt="FUN AND FROLIC : A video collage of activities In Swayamkrushi"
                       onError={(e) => { e.target.src = birthdayImg }}
                       className={homeOfCareMedia.isVideo ? 'no-preview video-thumb' : ''}
@@ -249,7 +273,7 @@ export default function MainContent() {
               {groupHomesHomeStill.url && (
                 <figure>
                   <img
-                    src={groupHomesHomeStill.url}
+                    src={toDisplayImageUrl(groupHomesHomeStill.url, 1400)}
                     alt={groupHomesHomeStill.caption || 'Residents outside one of the group homes'}
                     onError={(e) => { e.target.src = grouphomeResidentsImg }}
                   />
@@ -288,7 +312,7 @@ export default function MainContent() {
                     <div className="article-video-player-container" style={{ margin: 0 }}>
                       <VideoPlayer
                         src={bedHotspotMedia.deliveryVideoUrl || bedHotspotMedia.videoUrl}
-                        poster={bedHotspotMedia.posterUrl || nationalTrustImg}
+                        poster={toDisplayImageUrl(bedHotspotMedia.posterUrl, 1400) || nationalTrustImg}
                         title={bedHotspot.title}
                         category={bedHotspot.category || 'Special Education'}
                         aspectRatio="16/9"
@@ -297,7 +321,7 @@ export default function MainContent() {
                     </div>
                   ) : bedHotspotMedia.posterUrl ? (
                     <img
-                      src={bedHotspotMedia.posterUrl}
+                      src={toDisplayImageUrl(bedHotspotMedia.posterUrl, 1400)}
                       alt="Swayamkrushi staff, students and residents at a National Trust event"
                       onError={(e) => { e.target.src = nationalTrustImg }}
                     />
@@ -348,7 +372,7 @@ export default function MainContent() {
                   <div className="article-video-player-container" style={{ margin: 0 }}>
                     <VideoPlayer
                       src={gloriousYearsMedia.deliveryVideoUrl || gloriousYearsMedia.videoUrl}
-                      poster={gloriousYearsMedia.posterUrl || undefined}
+                      poster={toDisplayImageUrl(gloriousYearsMedia.posterUrl, 1400) || undefined}
                       title={gloriousYears.title}
                       category={gloriousYears.category || 'Stories & Milestones'}
                       aspectRatio="16/9"
@@ -358,7 +382,7 @@ export default function MainContent() {
                 </div>
               ) : gloriousYearsMedia.posterUrl ? (
                 <img
-                  src={gloriousYearsMedia.posterUrl}
+                  src={toDisplayImageUrl(gloriousYearsMedia.posterUrl, 1400)}
                   alt={gloriousYears.imageAlt || gloriousYears.title || ''}
                   onError={(e) => {
                     if (gloriousYears.imageUrl) e.target.src = gloriousYears.imageUrl
