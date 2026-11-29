@@ -115,70 +115,6 @@ export default function MainContent() {
 
   return (
     <main className="body-col" style={Object.keys(mainArts).length === 0 ? { minHeight: '500px' } : undefined}>
-      {/* 0. Coral Jubilee Feature: 35 years of glory! */}
-      {gloriousYears && (
-        <section id="35-glorious-years">
-          <div className="story-title-with-mic">
-            <h2>{gloriousYears.title}</h2>
-            <div className="story-title-actions">
-              <ArticleShareButton article={gloriousYears} />
-              <ArticleAudioPlayer article={gloriousYears} compact />
-            </div>
-          </div>
-          <p className="lede">
-            {GLORIOUS_YEARS_HOME_LEDE}
-          </p>
-          {!gloriousYearsMedia.isText && (
-            <figure data-is-video={gloriousYearsMedia.isVideo ? 'true' : undefined}>
-              {gloriousYearsMedia.isVideo && gloriousYearsMedia.videoUrl ? (
-                <div className="main-story-video-container">
-                  <div className="article-video-player-container" style={{ margin: 0 }}>
-                    <VideoPlayer
-                      src={gloriousYearsMedia.deliveryVideoUrl || gloriousYearsMedia.videoUrl}
-                      poster={gloriousYearsMedia.posterUrl || undefined}
-                      title={gloriousYears.title}
-                      category={gloriousYears.category || 'Stories & Milestones'}
-                      aspectRatio="16/9"
-                      autoPlay={false}
-                    />
-                  </div>
-                </div>
-              ) : gloriousYearsMedia.posterUrl ? (
-                <img
-                  src={gloriousYearsMedia.posterUrl}
-                  alt={gloriousYears.imageAlt || gloriousYears.title || ''}
-                  onError={(e) => {
-                    if (gloriousYears.imageUrl) e.target.src = gloriousYears.imageUrl
-                  }}
-                />
-              ) : null}
-              {(gloriousYearsMedia.isVideo ? gloriousYearsVideoCaption : gloriousYears.imageAlt) ? (
-                <figcaption className="main-story-video-caption">
-                  <CaptionText caption={gloriousYearsMedia.isVideo ? gloriousYearsVideoCaption : gloriousYears.imageAlt} />
-                </figcaption>
-              ) : null}
-            </figure>
-          )}
-          {gloriousYears.paragraphs?.[1] && <p>{gloriousYears.paragraphs[1]}</p>}
-
-          <p className="main-read-more-wrap">
-            <Link to="/article/35-glorious-years" className="main-read-more-btn">
-              Read full story &rarr;
-            </Link>
-          </p>
-          <p className="main-read-more-wrap main-also-see">
-            <span className="main-also-see-label">Also see</span>
-            <Link to="/media-buzz" className="main-read-more-btn">
-              Media buzz &rarr;
-            </Link>
-            <span className="main-also-see-amp">&amp;</span>
-            <Link to="/events" className="main-read-more-btn">
-              Events gallery &rarr;
-            </Link>
-          </p>
-        </section>
-      )}
-
       {/* 1. Top Feature: Blood, Sweat and Tears / Building Blocks */}
       {buildingBlocks && (
         <section id="building-blocks">
@@ -389,6 +325,70 @@ export default function MainContent() {
               </p>
             </div>
           )}
+        </section>
+      )}
+
+      {/* Last on the homepage only: 35 years of glory! — below B.Ed Hotspot */}
+      {gloriousYears && (
+        <section id="35-glorious-years">
+          <div className="story-title-with-mic">
+            <h2>{gloriousYears.title}</h2>
+            <div className="story-title-actions">
+              <ArticleShareButton article={gloriousYears} />
+              <ArticleAudioPlayer article={gloriousYears} compact />
+            </div>
+          </div>
+          <p className="lede">
+            {GLORIOUS_YEARS_HOME_LEDE}
+          </p>
+          {!gloriousYearsMedia.isText && (
+            <figure data-is-video={gloriousYearsMedia.isVideo ? 'true' : undefined}>
+              {gloriousYearsMedia.isVideo && gloriousYearsMedia.videoUrl ? (
+                <div className="main-story-video-container">
+                  <div className="article-video-player-container" style={{ margin: 0 }}>
+                    <VideoPlayer
+                      src={gloriousYearsMedia.deliveryVideoUrl || gloriousYearsMedia.videoUrl}
+                      poster={gloriousYearsMedia.posterUrl || undefined}
+                      title={gloriousYears.title}
+                      category={gloriousYears.category || 'Stories & Milestones'}
+                      aspectRatio="16/9"
+                      autoPlay={false}
+                    />
+                  </div>
+                </div>
+              ) : gloriousYearsMedia.posterUrl ? (
+                <img
+                  src={gloriousYearsMedia.posterUrl}
+                  alt={gloriousYears.imageAlt || gloriousYears.title || ''}
+                  onError={(e) => {
+                    if (gloriousYears.imageUrl) e.target.src = gloriousYears.imageUrl
+                  }}
+                />
+              ) : null}
+              {(gloriousYearsMedia.isVideo ? gloriousYearsVideoCaption : gloriousYears.imageAlt) ? (
+                <figcaption className="main-story-video-caption">
+                  <CaptionText caption={gloriousYearsMedia.isVideo ? gloriousYearsVideoCaption : gloriousYears.imageAlt} />
+                </figcaption>
+              ) : null}
+            </figure>
+          )}
+          {gloriousYears.paragraphs?.[1] && <p>{gloriousYears.paragraphs[1]}</p>}
+
+          <p className="main-read-more-wrap">
+            <Link to="/article/35-glorious-years" className="main-read-more-btn">
+              Read full story &rarr;
+            </Link>
+          </p>
+          <p className="main-read-more-wrap main-also-see">
+            <span className="main-also-see-label">Also see</span>
+            <Link to="/media-buzz" className="main-read-more-btn">
+              Media buzz &rarr;
+            </Link>
+            <span className="main-also-see-amp">&amp;</span>
+            <Link to="/events" className="main-read-more-btn">
+              Events gallery &rarr;
+            </Link>
+          </p>
         </section>
       )}
     </main>
