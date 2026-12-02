@@ -2550,23 +2550,23 @@ export default function AdminPage() {
                       />
                     </div>
                     <div className="admin-form-group">
-                      <label>Primary Phone Number</label>
+                      <label>Primary Phone Number (B.Ed/course related inquiries)</label>
                       <input
                         type="text"
                         value={settings.phone1 || ''}
                         onChange={(e) => setSettings({ ...settings, phone1: e.target.value })}
                         className="admin-input"
-                        placeholder="+91 9100106454"
+                        placeholder="9100106454"
                       />
                     </div>
                     <div className="admin-form-group">
-                      <label>Secondary Phone Number</label>
+                      <label>Secondary Phone Number (For general inquiries)</label>
                       <input
                         type="text"
                         value={settings.phone2 || ''}
                         onChange={(e) => setSettings({ ...settings, phone2: e.target.value })}
                         className="admin-input"
-                        placeholder="+91 9963766729"
+                        placeholder="9493155401"
                       />
                     </div>
                   </div>

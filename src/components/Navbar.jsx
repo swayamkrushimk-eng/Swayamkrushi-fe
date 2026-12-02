@@ -410,6 +410,11 @@ export default function Navbar() {
           <li>
             <Link to="/events" onClick={closeAllMenus}>Events Gallery</Link>
           </li>
+          <li className="nav-donate-item">
+            <Link to="/donation" className="nav-donate-btn" onClick={closeAllMenus}>
+              Donate
+            </Link>
+          </li>
         </ul>
 
         {/* Backdrop for side drawer on mobile */}

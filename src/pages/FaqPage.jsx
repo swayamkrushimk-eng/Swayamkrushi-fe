@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { fetchFaqs, fetchSettings, isIdDeleted } from '../services/api'
+import { CONTACT_PHONES } from '../data/contactPhones'
 import SEO from '../components/SEO'
 import './FaqPage.css'
 
@@ -54,8 +55,8 @@ export default function FaqPage() {
     'faq-bed-recognition': true
   })
   const [siteSettings, setSiteSettings] = useState({
-    phone1: '+91 9100106454',
-    phone2: '',
+    phone1: '9100106454',
+    phone2: '9493155401',
     email: 'swayamkrushimk@gmail.com'
   })
   const navigate = useNavigate()
@@ -80,9 +81,8 @@ export default function FaqPage() {
       if (data) {
         setSiteSettings({
           ...data,
-          phone1: (!data.phone1 || data.phone1.includes('XXXXXXXXXX') || data.phone1.includes('9704245454'))
-            ? '+91 9100106454'
-            : data.phone1
+          phone1: '9100106454',
+          phone2: '9493155401'
         })
       }
     })
@@ -204,18 +204,15 @@ export default function FaqPage() {
         <div className="faq-contact-actions">
           <div className="faq-contact-details">
             <span>
-              <strong>Phone:</strong>{' '}
-              <a href={`tel:${((siteSettings.phone1 && !siteSettings.phone1.includes('XXXXXXXXXX') && !siteSettings.phone1.includes('9704245454')) ? siteSettings.phone1 : '+91 9100106454').replace(/\s+/g, '')}`}>
-                {(siteSettings.phone1 && !siteSettings.phone1.includes('XXXXXXXXXX') && !siteSettings.phone1.includes('9704245454')) ? siteSettings.phone1 : '+91 9100106454'}
-              </a>
-              {siteSettings.phone2 && !siteSettings.phone2.includes('XXXXXXXXXX') && (
-                <>
-                  {' '}·{' '}
-                  <a href={`tel:${siteSettings.phone2.replace(/\s+/g, '')}`}>
-                    {siteSettings.phone2}
+              <strong>Phone:</strong>
+              <span className="faq-phone-list">
+                {CONTACT_PHONES.map((phone) => (
+                  <a key={phone.tel} className="faq-phone-link" href={`tel:${phone.tel}`}>
+                    <span>{phone.number}</span>
+                    <span className="faq-phone-note">{phone.label}</span>
                   </a>
-                </>
-              )}
+                ))}
+              </span>
             </span>
             <span>
               <strong>Email:</strong>{' '}

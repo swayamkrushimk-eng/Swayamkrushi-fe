@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { fetchSettings } from '../services/api'
+import { CONTACT_PHONES } from '../data/contactPhones'
 import SEO from '../components/SEO'
 import './ContactPage.css'
 
@@ -18,8 +19,8 @@ const INQUIRY_TYPES = [
 export default function ContactPage() {
   const navigate = useNavigate()
   const [settings, setSettings] = useState({
-    phone1: '+91 9100106454',
-    phone2: '',
+    phone1: '9100106454',
+    phone2: '9493155401',
     email: 'swayamkrushimk@gmail.com',
     address: 'Survey No.687, 688, Jawaharnagar Village, Chennapur, Shamirpet Mandal, Secunderabad, Telangana.',
     visitingHours: 'Mon – Sat: 10 am – 4 pm'
@@ -79,7 +80,7 @@ export default function ContactPage() {
     'mainEntity': {
       '@type': 'NGO',
       'name': 'Swayamkrushi',
-      'telephone': settings.phone1 || '+91-9704245454',
+      'telephone': CONTACT_PHONES.map((phone) => phone.tel),
       'email': settings.email || 'swayamkrushimk@gmail.com',
       'address': {
         '@type': 'PostalAddress',
@@ -125,9 +126,12 @@ export default function ContactPage() {
             </div>
             <div className="contact-info-text">
               <h3>Phone</h3>
-              <a href={`tel:${((settings.phone1 && !settings.phone1.includes('XXXXXXXXXX') && !settings.phone1.includes('9704245454')) ? settings.phone1 : '+91 9100106454').replace(/\s+/g, '')}`}>
-                {(settings.phone1 && !settings.phone1.includes('XXXXXXXXXX') && !settings.phone1.includes('9704245454')) ? settings.phone1 : '+91 9100106454'}
-              </a>
+              {CONTACT_PHONES.map((phone) => (
+                <a key={phone.tel} className="contact-phone-link" href={`tel:${phone.tel}`}>
+                  <span className="contact-phone-number">{phone.number}</span>
+                  <span className="contact-phone-note">{phone.label}</span>
+                </a>
+              ))}
             </div>
           </div>
 

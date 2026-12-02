@@ -320,6 +320,35 @@
   text-decoration: underline;
 }
 
+.faq-phone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.faq-phone-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  line-height: 1.3;
+}
+
+.faq-phone-link:hover {
+  text-decoration: none;
+}
+
+.faq-phone-link:hover > span:first-child {
+  text-decoration: underline;
+}
+
+.faq-phone-note {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted, #6f6a6c);
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .faq-page-wrap {

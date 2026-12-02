@@ -110,10 +110,10 @@ export async function fetchSettings() {
   const sanitize = (obj) => {
     if (!obj) return obj
     if (obj.phone1 && (obj.phone1.includes('XXXXXXXXXX') || obj.phone1.includes('9704245454'))) {
-      obj.phone1 = '+91 9100106454'
+      obj.phone1 = '9100106454'
     }
-    if (obj.phone2 && obj.phone2.includes('XXXXXXXXXX')) {
-      obj.phone2 = ''
+    if (obj.phone2 && (obj.phone2.includes('XXXXXXXXXX') || obj.phone2.includes('9963766729'))) {
+      obj.phone2 = '9493155401'
     }
     return obj
   }
@@ -141,8 +141,8 @@ export async function fetchSettings() {
   return _memorySettings || {
     orgName: 'Swayamkrushi',
     tagline: 'A Haven for the Mentally Challenged Since 1987',
-    phone1: '+91 9100106454',
-    phone2: '',
+    phone1: '9100106454',
+    phone2: '9493155401',
     email: 'swayamkrushimk@gmail.com',
     address: 'Survey No.687, 688, Jawaharnagar Village, Chennapur, Shamirpet Mandal, Secunderabad, Telangana.',
     regNo: 'Registered under Societies Registration Act & National Trust Act',
