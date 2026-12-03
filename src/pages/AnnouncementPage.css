@@ -1,0 +1,64 @@
+/* ═══════════════════════════════════════════════════════════════════
+   SWAYAMKRUSHI ANNOUNCEMENT PAGE - TITLE, DESCRIPTION, IMAGES
+   ═══════════════════════════════════════════════════════════════════ */
+
+.announcement-page-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 72px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.announcement-loading,
+.announcement-empty-state {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--plum, #4a2340);
+}
+
+.announcement-header {
+  border-bottom: 1px solid var(--hair, #6e1e38);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.announcement-title {
+  font-family: var(--head, "Lora", Georgia, serif);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink, #1b1418);
+  margin: 0;
+}
+
+.announcement-description {
+  font-family: var(--body, Georgia, serif);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink, #1b1418);
+  white-space: pre-line;
+  margin: 0 0 28px;
+}
+
+.announcement-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.announcement-images img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(27, 20, 24, 0.06);
+}
+
+@media (max-width: 600px) {
+  .announcement-images {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

@@ -12,6 +12,7 @@ import ContactPage from './pages/ContactPage'
 import CommitteePage from './pages/CommitteePage'
 import MediaBuzzPage from './pages/MediaBuzzPage'
 import EventsPage from './pages/EventsPage'
+import AnnouncementPage from './pages/AnnouncementPage'
 import DonationPage from './pages/DonationPage'
 import AnnualReportsPage from './pages/AnnualReportsPage'
 import ImagePreviewModal from './components/ImagePreviewModal'
@@ -57,6 +58,8 @@ function App() {
             <Route path="/annual-reports" element={<AnnualReportsPage />} />
             <Route path="/annual-report" element={<AnnualReportsPage />} />
             <Route path="/about/annual-reports" element={<AnnualReportsPage />} />
+            <Route path="/announcements/:id" element={<AnnouncementPage />} />
+            <Route path="/announcement/:id" element={<AnnouncementPage />} />
             <Route path="/events" element={<EventsPage />} />
             <Route path="/event" element={<EventsPage />} />
             <Route path="/events-gallery" element={<EventsPage />} />

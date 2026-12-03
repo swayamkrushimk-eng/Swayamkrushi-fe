@@ -6,7 +6,7 @@ import facilitatorImg from '../assets/images/circle-facilitator.jpg'
 import circleRightImg from '../assets/images/circle-right.png'
 import joinUsBadge from '../assets/images/join-us-badge.png'
 import watchThisSpaceImg from '../assets/images/watch-this-space.png'
-import { fetchSettings } from '../services/api'
+import { fetchSettings, fetchCurrentAnnouncement } from '../services/api'
 import { toDisplayImageUrl } from '../utils/mediaUtils'
 
 export default function Masthead() {
@@ -19,6 +19,7 @@ export default function Masthead() {
     centerPos: 'center 50%',
     rightPos: 'center 52%'
   })
+  const [currentAnnouncement, setCurrentAnnouncement] = useState(null)
 
   useEffect(() => {
     fetchSettings()
@@ -34,6 +35,14 @@ export default function Masthead() {
             rightPos: settings.circleRightPos || 'center 52%'
           })
         }
+      })
+      .catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    fetchCurrentAnnouncement()
+      .then((announcement) => {
+        if (announcement) setCurrentAnnouncement(announcement)
       })
       .catch(() => {})
   }, [])
@@ -94,12 +103,31 @@ export default function Masthead() {
       </div>
 
       <div className="impact-band">
-        <aside className="watch-this-space" aria-label="Coming soon announcements">
-          <img
-            src={watchThisSpaceImg}
-            alt="Watch this space for announcements, developments, new additions in coming days"
-          />
-        </aside>
+        {currentAnnouncement ? (
+          <aside className="watch-this-space is-linked" aria-label={currentAnnouncement.title}>
+            <Link
+              to={`/announcements/${currentAnnouncement._id || currentAnnouncement.id}`}
+              className="no-preview"
+              data-no-preview="true"
+              title={currentAnnouncement.title}
+              aria-label={currentAnnouncement.title}
+            >
+              <img
+                src={watchThisSpaceImg}
+                className="no-preview"
+                data-no-preview="true"
+                alt="Watch this space for announcements, developments, new additions in coming days"
+              />
+            </Link>
+          </aside>
+        ) : (
+          <aside className="watch-this-space" aria-label="Coming soon announcements">
+            <img
+              src={watchThisSpaceImg}
+              alt="Watch this space for announcements, developments, new additions in coming days"
+            />
+          </aside>
+        )}
 
         <div className="impact-band-main">
           <p className="founder-line">
@@ -107,12 +135,25 @@ export default function Masthead() {
           </p>
 
           <div className="numbers-wrap">
-            <div className="watch-marquee">
-              <div className="watch-marquee-track">
-                <span>Watch this space for announcements, developments, new additions in coming days</span>
-                <span aria-hidden="true">Watch this space for announcements, developments, new additions in coming days</span>
+            {currentAnnouncement ? (
+              <Link
+                to={`/announcements/${currentAnnouncement._id || currentAnnouncement.id}`}
+                className="watch-marquee"
+                aria-label={currentAnnouncement.title}
+              >
+                <div className="watch-marquee-track">
+                  <span>{currentAnnouncement.title} <b className="watch-marquee-cta">— Click for full details</b></span>
+                  <span aria-hidden="true">{currentAnnouncement.title} <b className="watch-marquee-cta">— Click for full details</b></span>
+                </div>
+              </Link>
+            ) : (
+              <div className="watch-marquee">
+                <div className="watch-marquee-track">
+                  <span>Watch this space for announcements, developments, new additions in coming days</span>
+                  <span aria-hidden="true">Watch this space for announcements, developments, new additions in coming days</span>
+                </div>
               </div>
-            </div>
+            )}
             <div className="numbers">
               <div>
                 <b>35+</b>

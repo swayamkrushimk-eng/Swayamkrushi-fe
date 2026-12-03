@@ -272,6 +272,11 @@ img {
   background: transparent;
 }
 
+.watch-this-space.is-linked a {
+  pointer-events: auto;
+  display: block;
+}
+
 .watch-marquee {
   display: none;
 }
@@ -321,6 +326,12 @@ img {
     background: #9E0403;
     color: #fff;
     margin: 0 0 8px;
+    text-decoration: none;
+  }
+
+  .watch-marquee-cta {
+    color: #ffd54f;
+    font-weight: 800;
   }
 
   .watch-marquee-track {

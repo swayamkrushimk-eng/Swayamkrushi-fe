@@ -811,6 +811,32 @@ export async function deleteEventImage(id) {
   return { success: true }
 }
 
+// ─── ANNOUNCEMENTS API ───────────────────────────────────────────────────
+export async function fetchCurrentAnnouncement() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/announcements/current`)
+    if (!res.ok) return null
+    const data = await res.json()
+    return data && data._id ? data : null
+  } catch (err) {
+    console.warn('Backend API error for current announcement:', err.message)
+    return null
+  }
+}
+
+export async function fetchAnnouncementById(id) {
+  if (!id) return null
+  try {
+    const res = await fetch(`${API_BASE_URL}/announcements/${id}`)
+    if (!res.ok) return null
+    const data = await res.json()
+    return data && data._id ? data : null
+  } catch (err) {
+    console.warn('Backend API error for announcement:', err.message)
+    return null
+  }
+}
+
 // ─── FAQS API ──────────────────────────────────────────────────────────────
 export async function fetchFaqs() {
   const filterDeleted = (list) => {
