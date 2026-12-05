@@ -5,9 +5,39 @@ import circleLeftImg from '../assets/images/circle-left.jpg'
 import facilitatorImg from '../assets/images/circle-facilitator.jpg'
 import circleRightImg from '../assets/images/circle-right.png'
 import joinUsBadge from '../assets/images/join-us-badge.png'
-import watchThisSpaceImg from '../assets/images/watch-this-space.png'
 import { fetchSettings, fetchCurrentAnnouncement } from '../services/api'
 import { toDisplayImageUrl } from '../utils/mediaUtils'
+
+function MarqueeGroup({ children, hidden }) {
+  return (
+    <div className="watch-marquee-group" aria-hidden={hidden ? true : undefined}>
+      {Array.from({ length: 4 }, (_, i) => (
+        <span key={i} aria-hidden={hidden || i > 0 ? true : undefined}>
+          {children}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function WatchMarquee({ to, label, children }) {
+  const track = (
+    <div className="watch-marquee-track">
+      <MarqueeGroup>{children}</MarqueeGroup>
+      <MarqueeGroup hidden>{children}</MarqueeGroup>
+    </div>
+  )
+
+  if (to) {
+    return (
+      <Link to={to} className="watch-marquee" aria-label={label}>
+        {track}
+      </Link>
+    )
+  }
+
+  return <div className="watch-marquee">{track}</div>
+}
 
 export default function Masthead() {
   const [heroImages, setHeroImages] = useState({
@@ -103,32 +133,6 @@ export default function Masthead() {
       </div>
 
       <div className="impact-band">
-        {currentAnnouncement ? (
-          <aside className="watch-this-space is-linked" aria-label={currentAnnouncement.title}>
-            <Link
-              to={`/announcements/${currentAnnouncement._id || currentAnnouncement.id}`}
-              className="no-preview"
-              data-no-preview="true"
-              title={currentAnnouncement.title}
-              aria-label={currentAnnouncement.title}
-            >
-              <img
-                src={watchThisSpaceImg}
-                className="no-preview"
-                data-no-preview="true"
-                alt="Watch this space for announcements, developments, new additions in coming days"
-              />
-            </Link>
-          </aside>
-        ) : (
-          <aside className="watch-this-space" aria-label="Coming soon announcements">
-            <img
-              src={watchThisSpaceImg}
-              alt="Watch this space for announcements, developments, new additions in coming days"
-            />
-          </aside>
-        )}
-
         <div className="impact-band-main">
           <p className="founder-line">
             She drew a circle that shut her out &mdash; we drew a circle that took her in
@@ -136,23 +140,16 @@ export default function Masthead() {
 
           <div className="numbers-wrap">
             {currentAnnouncement ? (
-              <Link
+              <WatchMarquee
                 to={`/announcements/${currentAnnouncement._id || currentAnnouncement.id}`}
-                className="watch-marquee"
-                aria-label={currentAnnouncement.title}
+                label={currentAnnouncement.title}
               >
-                <div className="watch-marquee-track">
-                  <span>{currentAnnouncement.title} <b className="watch-marquee-cta">— Click for full details</b></span>
-                  <span aria-hidden="true">{currentAnnouncement.title} <b className="watch-marquee-cta">— Click for full details</b></span>
-                </div>
-              </Link>
+                {currentAnnouncement.title} <b className="watch-marquee-cta">— Click for full details</b>
+              </WatchMarquee>
             ) : (
-              <div className="watch-marquee">
-                <div className="watch-marquee-track">
-                  <span>Watch this space for announcements, developments, new additions in coming days</span>
-                  <span aria-hidden="true">Watch this space for announcements, developments, new additions in coming days</span>
-                </div>
-              </div>
+              <WatchMarquee>
+                Watch this space for announcements, developments, new additions in coming days
+              </WatchMarquee>
             )}
             <div className="numbers">
               <div>

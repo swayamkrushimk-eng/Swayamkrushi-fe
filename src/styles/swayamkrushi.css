@@ -240,10 +240,10 @@ img {
 }
 
 .impact-band {
-  /* Equal side rails keep the numbers centered; badge sits in the left rail */
+  /* Equal side rails keep the numbers centered */
   position: relative;
   display: grid;
-  grid-template-columns: minmax(290px, 1fr) minmax(0, 1100px) minmax(290px, 1fr);
+  grid-template-columns: minmax(40px, 1fr) minmax(0, 1100px) minmax(40px, 1fr);
   align-items: center;
   width: 100vw;
   max-width: 100vw;
@@ -251,34 +251,49 @@ img {
   margin-left: calc(50% - 50vw);
   padding: 0 8px;
   box-sizing: border-box;
-  min-height: 290px;
+  min-height: 0;
   overflow: visible;
 }
 
-.watch-this-space {
-  position: absolute;
-  left: 4px; /* true left corner of the screen */
-  top: 50%;
-  transform: translateY(calc(-50% - 18px));
-  width: clamp(260px, 28vw, 370px);
-  z-index: 3;
-  pointer-events: none;
-}
-
-.watch-this-space img {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: transparent;
-}
-
-.watch-this-space.is-linked a {
-  pointer-events: auto;
-  display: block;
-}
-
 .watch-marquee {
-  display: none;
+  display: block;
+  overflow: hidden;
+  background: #9E0403;
+  color: #fff;
+  margin: 0 0 8px;
+  text-decoration: none;
+}
+
+.watch-marquee-cta {
+  color: #ffd54f;
+  font-weight: 800;
+}
+
+.watch-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: watch-marquee 36s linear infinite;
+}
+
+.watch-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.watch-marquee-group span {
+  flex-shrink: 0;
+  padding: 8px 2.4rem;
+  white-space: nowrap;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+
+@keyframes watch-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 .impact-band-main {
@@ -314,45 +329,6 @@ img {
     min-height: 0;
     margin-top: 22px;
     padding-top: 8px;
-  }
-
-  .watch-this-space {
-    display: none;
-  }
-
-  .watch-marquee {
-    display: block;
-    overflow: hidden;
-    background: #9E0403;
-    color: #fff;
-    margin: 0 0 8px;
-    text-decoration: none;
-  }
-
-  .watch-marquee-cta {
-    color: #ffd54f;
-    font-weight: 800;
-  }
-
-  .watch-marquee-track {
-    display: flex;
-    width: max-content;
-    animation: watch-marquee 16s linear infinite;
-  }
-
-  .watch-marquee-track span {
-    padding: 8px 2.4rem;
-    white-space: nowrap;
-    font-family: var(--body);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    color: #fff;
-  }
-
-  @keyframes watch-marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
   }
 
   .impact-band-main {
