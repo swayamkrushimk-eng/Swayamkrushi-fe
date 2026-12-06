@@ -83,6 +83,7 @@
   margin: 0 0 28px;
   font-style: italic;
   line-height: 1.5;
+  white-space: pre-line;
 }
 
 /* ─── Image Gallery Grid ─── */
@@ -135,6 +136,7 @@
   color: #fff;
   text-align: center;
   font-size: 14px;
+  white-space: pre-line;
 }
 
 .events-gallery-item:hover {
