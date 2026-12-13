@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { leftSideArticles } from '../data/articlesData'
 import { fetchArticles } from '../services/api'
@@ -13,9 +13,6 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState(null)
   const [searchOpen, setSearchOpen] = useState(false)
-  const [socialDockStyle, setSocialDockStyle] = useState(null)
-  const donateBtnRef = useRef(null)
-  const sitebarInnerRef = useRef(null)
   const location = useLocation()
   const navigate = useNavigate()
 
@@ -55,68 +52,6 @@ export default function Navbar() {
       document.activeElement.blur()
     }
   }, [])
-
-  const placeSocialDock = useCallback(() => {
-    const btn = donateBtnRef.current
-    const inner = sitebarInnerRef.current
-    if (!inner) {
-      setSocialDockStyle(null)
-      return
-    }
-
-    const isMobile = window.matchMedia('(max-width: 992px)').matches
-
-    // Mobile: always sit under the search + hamburger cluster
-    if (isMobile) {
-      const search = document.querySelector('.site-search-trigger')
-      const toggle = document.querySelector('.mobile-toggle')
-      const anchors = [search, toggle].filter(Boolean)
-      if (!anchors.length) {
-        setSocialDockStyle(null)
-        return
-      }
-
-      const boxes = anchors.map((el) => el.getBoundingClientRect())
-      const left = Math.min(...boxes.map((b) => b.left))
-      const right = Math.max(...boxes.map((b) => b.right))
-      const bottom = Math.max(...boxes.map((b) => b.bottom))
-
-      setSocialDockStyle({
-        position: 'fixed',
-        left: `${(left + right) / 2}px`,
-        top: `${bottom + 10}px`,
-        zIndex: 9992,
-      })
-      return
-    }
-
-    if (!btn) {
-      setSocialDockStyle(null)
-      return
-    }
-
-    const br = btn.getBoundingClientRect()
-    if (br.width < 2 || br.height < 2) {
-      setSocialDockStyle(null)
-      return
-    }
-
-    const ir = inner.getBoundingClientRect()
-    setSocialDockStyle({
-      left: `${br.left - ir.left + br.width / 2}px`,
-      top: `${br.bottom - ir.top + 16}px`,
-    })
-  }, [])
-
-  useLayoutEffect(() => {
-    placeSocialDock()
-    const timer = window.setTimeout(placeSocialDock, 320)
-    window.addEventListener('resize', placeSocialDock)
-    return () => {
-      window.clearTimeout(timer)
-      window.removeEventListener('resize', placeSocialDock)
-    }
-  }, [placeSocialDock, location.pathname, searchOpen, mobileMenuOpen])
 
   const closeSearch = useCallback(() => {
     setSearchOpen(false)
@@ -174,7 +109,7 @@ export default function Navbar() {
 
   return (
     <nav className={`sitebar ${isHome ? 'sitebar-home' : 'sitebar-inner-page'}${searchOpen ? ' sitebar-searching' : ''}`} aria-label="Main Navigation">
-      <div className="sitebar-inner" ref={sitebarInnerRef}>
+      <div className="sitebar-inner">
         {!isHome && (
           <Link
             to="/"
@@ -488,49 +423,11 @@ export default function Navbar() {
             <Link to="/events" onClick={closeAllMenus}>Events Gallery</Link>
           </li>
           <li className="nav-donate-item">
-            <Link
-              ref={donateBtnRef}
-              to="/donation"
-              className="nav-donate-btn"
-              onClick={closeAllMenus}
-            >
+            <Link to="/donation" className="nav-donate-btn" onClick={closeAllMenus}>
               Donate
             </Link>
           </li>
         </ul>
-
-        <div
-          className={`nav-social-dock${socialDockStyle ? ' is-placed' : ''}${mobileMenuOpen ? ' is-mobile-open' : ''}`}
-          style={socialDockStyle || undefined}
-          aria-label="Social media"
-        >
-          <a
-            href={SOCIAL_LINKS.instagram}
-            className="nav-social-link"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-            title="Instagram"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.8" />
-              <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.8" />
-              <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" />
-            </svg>
-          </a>
-          <a
-            href={SOCIAL_LINKS.facebook}
-            className="nav-social-link"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Facebook"
-            title="Facebook"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M14 8.2h2.2V5H14c-2.3 0-3.8 1.5-3.8 3.9V11H8v3.2h2.2V21h3.3v-6.8H16l.5-3.2h-2.8V9.2c0-.6.3-1 1.1-1z" />
-            </svg>
-          </a>
-        </div>
 
         <button
           type="button"
@@ -546,14 +443,43 @@ export default function Navbar() {
             setSearchOpen(true)
           }}
         >
-          <svg className="site-search-glyph site-search-glyph-find" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg className="site-search-glyph site-search-glyph-find" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.15" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20l-3.5-3.5" />
           </svg>
-          <svg className="site-search-glyph site-search-glyph-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+          <svg className="site-search-glyph site-search-glyph-close" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.15" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>
+
+        <div className="nav-social-dock" aria-label="Social media">
+          <a
+            href={SOCIAL_LINKS.instagram}
+            className="nav-social-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="5.5" stroke="currentColor" strokeWidth="2.15" />
+              <circle cx="12" cy="12" r="4.75" stroke="currentColor" strokeWidth="2.15" />
+              <circle cx="17.55" cy="6.45" r="1.35" fill="currentColor" />
+            </svg>
+          </a>
+          <a
+            href={SOCIAL_LINKS.facebook}
+            className="nav-social-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            title="Facebook"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H8.1V12h2.34V9.8c0-2.31 1.38-3.59 3.48-3.59.7 0 1.94.12 1.94.12v2.13h-1.1c-1.08 0-1.42.67-1.42 1.36V12h2.42l-.39 2.89h-2.03v6.99A10 10 0 0 0 22 12z" />
+            </svg>
+          </a>
+        </div>
 
         <SiteSearch open={searchOpen} onClose={closeSearch} />
 

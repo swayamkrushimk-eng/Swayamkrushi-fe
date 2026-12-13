@@ -2278,68 +2278,48 @@ img {
   position: relative;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 8px 16px;
+  padding: 5px 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
 }
 
-/* Separate social icons dock — sits under Donate, outside the menu list */
+/* Social icons — in the navbar, to the right of search */
 .nav-social-dock {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  z-index: 60;
-  display: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  transform: translateX(-50%);
-  padding: 0;
-  margin: 0;
-  pointer-events: none;
-}
-
-.nav-social-dock.is-placed {
-  display: flex;
-  pointer-events: auto;
+  gap: 2px;
+  margin-left: 2px;
+  flex-shrink: 0;
+  z-index: 60;
 }
 
 .nav-social-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 4px;
   color: var(--indigo);
-  background: var(--paper);
-  border: 1px solid var(--hair);
+  background: transparent;
+  border: none;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(27, 20, 24, 0.08);
-  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.nav-social-link svg {
+  width: 26px;
+  height: 26px;
+  display: block;
 }
 
 .nav-social-link:hover {
-  color: #fff;
-  background: var(--burgundy);
-  border-color: var(--burgundy);
-  transform: translateY(-1px);
-}
-
-@media (max-width: 992px) {
-  .nav-social-dock.is-placed {
-    gap: 6px;
-  }
-
-  .nav-social-link {
-    width: 30px;
-    height: 30px;
-    background: rgba(247, 245, 242, 0.92);
-    border: 1.5px solid rgba(110, 30, 56, 0.28);
-    box-shadow: 0 2px 10px rgba(27, 20, 24, 0.12);
-  }
+  color: var(--burgundy);
+  background: rgba(110, 30, 56, 0.08);
 }
 
 .sitemenu {
@@ -2541,6 +2521,47 @@ img {
   .sitebar.sitebar-home .mobile-toggle:active {
     background: rgba(239, 233, 234, 0.98) !important;
     transform: scale(1.05) !important;
+  }
+
+  /* Social icons: to the right of search, left of hamburger */
+  .nav-social-dock {
+    position: fixed !important;
+    top: 14px !important;
+    right: 56px !important;
+    left: auto !important;
+    z-index: 9991 !important;
+    margin: 0 !important;
+    gap: 6px !important;
+  }
+
+  .nav-social-link {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 8px !important;
+    background: rgba(247, 245, 242, 0.92) !important;
+    border: 1.5px solid rgba(110, 30, 56, 0.28) !important;
+    box-shadow: 0 2px 10px rgba(27, 20, 24, 0.12) !important;
+  }
+
+  .nav-social-link svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .sitebar.sitebar-inner-page .nav-social-dock {
+    position: absolute !important;
+    top: 50% !important;
+    right: 48px !important;
+    transform: translateY(-50%) !important;
+  }
+
+  .sitebar.sitebar-inner-page .nav-social-link {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 6px !important;
+    background: rgba(110, 30, 56, 0.06) !important;
+    border: 1px solid rgba(110, 30, 56, 0.28) !important;
+    box-shadow: none !important;
   }
 
   /* 2. Inner Pages on Mobile: Sticky top bar with BLACK "Swayamkrushi" title + toggle */
