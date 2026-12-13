@@ -1,11 +1,21 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { leftSideArticles } from '../data/articlesData'
 import { fetchArticles } from '../services/api'
+import SiteSearch from './SiteSearch'
+
+const SOCIAL_LINKS = {
+  instagram: 'https://www.instagram.com/swayamkrushimk?bqrl=MWRodDJjeDB5czJ0cA==',
+  facebook: 'https://www.facebook.com/100002539214198/',
+}
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState(null)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [socialDockStyle, setSocialDockStyle] = useState(null)
+  const donateBtnRef = useRef(null)
+  const sitebarInnerRef = useRef(null)
   const location = useLocation()
   const navigate = useNavigate()
 
@@ -38,13 +48,79 @@ export default function Navbar() {
     })
   }, [])
 
-  const closeAllMenus = () => {
+  const closeAllMenus = useCallback(() => {
     setMobileMenuOpen(false)
     setOpenDropdown(null)
     if (document.activeElement && typeof document.activeElement.blur === 'function') {
       document.activeElement.blur()
     }
-  }
+  }, [])
+
+  const placeSocialDock = useCallback(() => {
+    const btn = donateBtnRef.current
+    const inner = sitebarInnerRef.current
+    if (!inner) {
+      setSocialDockStyle(null)
+      return
+    }
+
+    const isMobile = window.matchMedia('(max-width: 992px)').matches
+
+    // Mobile: always sit under the search + hamburger cluster
+    if (isMobile) {
+      const search = document.querySelector('.site-search-trigger')
+      const toggle = document.querySelector('.mobile-toggle')
+      const anchors = [search, toggle].filter(Boolean)
+      if (!anchors.length) {
+        setSocialDockStyle(null)
+        return
+      }
+
+      const boxes = anchors.map((el) => el.getBoundingClientRect())
+      const left = Math.min(...boxes.map((b) => b.left))
+      const right = Math.max(...boxes.map((b) => b.right))
+      const bottom = Math.max(...boxes.map((b) => b.bottom))
+
+      setSocialDockStyle({
+        position: 'fixed',
+        left: `${(left + right) / 2}px`,
+        top: `${bottom + 10}px`,
+        zIndex: 9992,
+      })
+      return
+    }
+
+    if (!btn) {
+      setSocialDockStyle(null)
+      return
+    }
+
+    const br = btn.getBoundingClientRect()
+    if (br.width < 2 || br.height < 2) {
+      setSocialDockStyle(null)
+      return
+    }
+
+    const ir = inner.getBoundingClientRect()
+    setSocialDockStyle({
+      left: `${br.left - ir.left + br.width / 2}px`,
+      top: `${br.bottom - ir.top + 16}px`,
+    })
+  }, [])
+
+  useLayoutEffect(() => {
+    placeSocialDock()
+    const timer = window.setTimeout(placeSocialDock, 320)
+    window.addEventListener('resize', placeSocialDock)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('resize', placeSocialDock)
+    }
+  }, [placeSocialDock, location.pathname, searchOpen, mobileMenuOpen])
+
+  const closeSearch = useCallback(() => {
+    setSearchOpen(false)
+  }, [])
 
   // Lock body scroll when mobile drawer is open
   useEffect(() => {
@@ -61,7 +137,8 @@ export default function Navbar() {
   // Automatically close any open menus and blur focus on route or hash changes
   useEffect(() => {
     closeAllMenus()
-  }, [location.pathname, location.hash])
+    setSearchOpen(false)
+  }, [location.pathname, location.hash, closeAllMenus])
 
   // Clear open dropdown state when transitioning to desktop screen sizes
   useEffect(() => {
@@ -96,8 +173,8 @@ export default function Navbar() {
   const isHome = location.pathname === '/' || location.pathname === ''
 
   return (
-    <nav className={`sitebar ${isHome ? 'sitebar-home' : 'sitebar-inner-page'}`} aria-label="Main Navigation">
-      <div className="sitebar-inner">
+    <nav className={`sitebar ${isHome ? 'sitebar-home' : 'sitebar-inner-page'}${searchOpen ? ' sitebar-searching' : ''}`} aria-label="Main Navigation">
+      <div className="sitebar-inner" ref={sitebarInnerRef}>
         {!isHome && (
           <Link
             to="/"
@@ -411,11 +488,74 @@ export default function Navbar() {
             <Link to="/events" onClick={closeAllMenus}>Events Gallery</Link>
           </li>
           <li className="nav-donate-item">
-            <Link to="/donation" className="nav-donate-btn" onClick={closeAllMenus}>
+            <Link
+              ref={donateBtnRef}
+              to="/donation"
+              className="nav-donate-btn"
+              onClick={closeAllMenus}
+            >
               Donate
             </Link>
           </li>
         </ul>
+
+        <div
+          className={`nav-social-dock${socialDockStyle ? ' is-placed' : ''}${mobileMenuOpen ? ' is-mobile-open' : ''}`}
+          style={socialDockStyle || undefined}
+          aria-label="Social media"
+        >
+          <a
+            href={SOCIAL_LINKS.instagram}
+            className="nav-social-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.8" />
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.8" />
+              <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" />
+            </svg>
+          </a>
+          <a
+            href={SOCIAL_LINKS.facebook}
+            className="nav-social-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            title="Facebook"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14 8.2h2.2V5H14c-2.3 0-3.8 1.5-3.8 3.9V11H8v3.2h2.2V21h3.3v-6.8H16l.5-3.2h-2.8V9.2c0-.6.3-1 1.1-1z" />
+            </svg>
+          </a>
+        </div>
+
+        <button
+          type="button"
+          className="site-search-trigger"
+          aria-label={searchOpen ? 'Close search' : 'Search'}
+          aria-expanded={searchOpen}
+          onClick={() => {
+            if (searchOpen) {
+              setSearchOpen(false)
+              return
+            }
+            closeAllMenus()
+            setSearchOpen(true)
+          }}
+        >
+          <svg className="site-search-glyph site-search-glyph-find" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <svg className="site-search-glyph site-search-glyph-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+
+        <SiteSearch open={searchOpen} onClose={closeSearch} />
 
         {/* Backdrop for side drawer on mobile */}
         {mobileMenuOpen && (

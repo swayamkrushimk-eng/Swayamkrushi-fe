@@ -149,7 +149,7 @@ img {
   position: absolute;
   /* Maintains spacious outer desktop position at 100%, dynamically pulls inward at 125%+ zoom to stay safely on-screen */
   right: max(-260px, calc(550px - 48vw));
-  top: clamp(-100px, -8vw, -45px);
+  top: 160px;
   bottom: auto;
   left: auto;
   width: clamp(150px, 17vw, 225px);
@@ -2271,9 +2271,11 @@ img {
   z-index: 50;
   background: var(--paper);
   border-bottom: 1px solid var(--hair);
+  overflow: visible;
 }
 
 .sitebar-inner {
+  position: relative;
   max-width: 1440px;
   margin: 0 auto;
   padding: 8px 16px;
@@ -2281,6 +2283,63 @@ img {
   align-items: center;
   justify-content: center;
   width: 100%;
+}
+
+/* Separate social icons dock — sits under Donate, outside the menu list */
+.nav-social-dock {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  padding: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.nav-social-dock.is-placed {
+  display: flex;
+  pointer-events: auto;
+}
+
+.nav-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  color: var(--indigo);
+  background: var(--paper);
+  border: 1px solid var(--hair);
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(27, 20, 24, 0.08);
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.nav-social-link:hover {
+  color: #fff;
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 992px) {
+  .nav-social-dock.is-placed {
+    gap: 6px;
+  }
+
+  .nav-social-link {
+    width: 30px;
+    height: 30px;
+    background: rgba(247, 245, 242, 0.92);
+    border: 1.5px solid rgba(110, 30, 56, 0.28);
+    box-shadow: 0 2px 10px rgba(27, 20, 24, 0.12);
+  }
 }
 
 .sitemenu {
@@ -3055,6 +3114,33 @@ img {
   color: #554a40;
   line-height: 1.55;
   margin: 0;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  color: var(--indigo);
+  background: var(--paper);
+  border: 1px solid var(--hair);
+  text-decoration: none;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.footer-social-link:hover {
+  color: #fff;
+  background: var(--burgundy);
+  border-color: var(--burgundy);
 }
 
 /* Visit column */

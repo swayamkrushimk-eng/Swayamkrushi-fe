@@ -70,6 +70,34 @@ export default function Footer() {
             <p className="footer-brand-mission">
               Dedicated to providing lifelong residential care, functional academics, vocational empowerment, and dignity for individuals with special needs.
             </p>
+            <div className="footer-social" aria-label="Social media">
+              <a
+                href="https://www.instagram.com/swayamkrushimk?bqrl=MWRodDJjeDB5czJ0cA=="
+                className="footer-social-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.8" />
+                  <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.8" />
+                  <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" />
+                </svg>
+              </a>
+              <a
+                href="https://www.facebook.com/100002539214198/"
+                className="footer-social-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                title="Facebook"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14 8.2h2.2V5H14c-2.3 0-3.8 1.5-3.8 3.9V11H8v3.2h2.2V21h3.3v-6.8H16l.5-3.2h-2.8V9.2c0-.6.3-1 1.1-1z" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           {/* Column 2: Visit Us */}
